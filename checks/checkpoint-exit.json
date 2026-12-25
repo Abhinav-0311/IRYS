@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "checkId": "checkpoint-exit",
+  "checkRevision": 1,
+  "title": "Exit after checkpoint restore",
+  "steps": [
+    "Unlock the exit and activate the checkpoint.",
+    "Restore the checkpoint.",
+    "Attempt to leave through the exit."
+  ],
+  "requiredEvents": [
+    "checkpoint_restored",
+    "exit_attempted"
+  ],
+  "passEvent": "exit_opened",
+  "failEvent": "exit_blocked"
+}

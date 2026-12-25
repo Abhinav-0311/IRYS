@@ -1,0 +1,11 @@
+{
+  "name": "com.abhinav.playtest-retest",
+  "version": "0.1.0",
+  "displayName": "Playtest Retest Capture",
+  "description": "Capture ordered gameplay events from manual playtests and export versioned JSON runs.",
+  "unity": "6000.2",
+  "dependencies": {
+    "com.unity.modules.jsonserialize": "1.0.0"
+  },
+  "license": "MIT"
+}

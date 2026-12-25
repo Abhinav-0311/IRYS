@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "checkId": "health-pickup",
+    "checkRevision": 1,
+    "runId": "a1e66ba6a5794f8d92e3e8f2145d06b6",
+    "buildId": "candidate-001",
+    "platform": "WebGLPlayer",
+    "events": [
+        "player_damaged",
+        "health_pickup_collected",
+        "health_increased"
+    ]
+}

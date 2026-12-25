@@ -1,0 +1,5 @@
+# Irys drafting prompt
+
+The Irys workspace accepted this prompt and then showed a client-side error before displaying a draft. The current health-pickup check is a local draft for development. Replace or confirm it against the Irys reply before attributing the rule to Irys.
+
+> Draft one JSON check for a manual Unity health-pickup playtest. The tester starts at full health, takes damage, confirms health is below full, and collects one health pickup. The game emits player_damaged when health decreases, health_pickup_collected when the pickup is collected, health_increased if current health rises after collection, and health_unchanged if it stays flat. Output a single valid JSON object only. Use schemaVersion 1, checkId "health-pickup", checkRevision 1, a short title, two or three concise imperative steps, requiredEvents as the two prerequisite event names in order, passEvent and failEvent as the corresponding outcome names. Use exactly those eight keys and the exact event names. No Markdown, sources, or extra keys.

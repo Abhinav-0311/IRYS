@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "checkId": "health-pickup",
+  "checkRevision": 1,
+  "title": "Restore health with a pickup",
+  "steps": [
+    "Take damage and confirm health is below full.",
+    "Collect one health pickup.",
+    "Check whether health increased."
+  ],
+  "requiredEvents": [
+    "player_damaged",
+    "health_pickup_collected"
+  ],
+  "passEvent": "health_increased",
+  "failEvent": "health_unchanged"
+}

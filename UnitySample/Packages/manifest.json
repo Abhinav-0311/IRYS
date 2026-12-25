@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "com.abhinav.playtest-retest": "file:../../packages/com.abhinav.playtest-retest",
+    "com.unity.modules.imgui": "1.0.0"
+  }
+}

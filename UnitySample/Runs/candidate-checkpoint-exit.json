@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "checkId": "checkpoint-exit",
+    "checkRevision": 1,
+    "runId": "a9b43591d95c4ad8ace479d2d27419f9",
+    "buildId": "candidate-001",
+    "platform": "WebGLPlayer",
+    "events": [
+        "checkpoint_restored",
+        "exit_attempted",
+        "exit_opened"
+    ]
+}
