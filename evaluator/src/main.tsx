@@ -196,66 +196,71 @@ function App() {
   return (
     <main className="page">
       <header className="masthead">
-        <h1>Playtest Retest</h1>
-        <p>Compare recorded gameplay across two builds.</p>
-        <div className="demo-actions">
-          <button type="button" className="primary-action" onClick={() => loadSample("checkpoint-exit")}>
-            Try sample comparison
-          </button>
+        <div className="masthead-inner">
+          <div className="demo-intro">
+            <h1>Playtest Retest</h1>
+            <p>Compare recorded gameplay across two builds.</p>
+            <button type="button" className="primary-action" onClick={() => loadSample("checkpoint-exit")}>
+              Try sample comparison
+            </button>
+          </div>
           <nav className="build-links" aria-label="Playable WebGL builds">
+            <h2>WebGL builds</h2>
             <a className="secondary-action" href="./baseline/index.html" target="_blank" rel="noopener" aria-label="Play baseline (opens in new tab)">Play baseline <span aria-hidden="true">↗</span></a>
             <a className="secondary-action" href="./candidate/index.html" target="_blank" rel="noopener" aria-label="Play candidate (opens in new tab)">Play candidate <span aria-hidden="true">↗</span></a>
+            <p className="play-note">Play with a keyboard, then export a run from each build.</p>
           </nav>
+          {sampleError && <p className="import-error" role="alert">{sampleError}</p>}
         </div>
-        <p className="play-note">Play with a keyboard, export a run from each build, then import both JSON files below.</p>
-        {sampleError && <p className="import-error" role="alert">{sampleError}</p>}
       </header>
 
-      <section className="imports" aria-labelledby="inputs-heading">
-        <div className="section-line">
-          <h2 id="inputs-heading">Inputs</h2>
-          {anySelection && <button type="button" className="reset" onClick={reset}>Clear inputs</button>}
-        </div>
-        <div className="input-grid">
-          <ImportSlot id="check" label="Check" state={imports.check} onFile={file => load("check", file, checkData)}>
-            <select className="check-select" aria-label="Choose a built-in check" defaultValue="" onChange={chooseBuiltIn}>
-              <option value="" disabled>Choose a built-in check</option>
-              {builtInChecks.map(item => <option key={item.checkId} value={item.checkId}>{item.title}</option>)}
-            </select>
-          </ImportSlot>
-          <ImportSlot id="baseline" label="Baseline run" state={imports.baseline} onFile={file => load("baseline", file, runData)} />
-          <ImportSlot id="candidate" label="Candidate run" state={imports.candidate} onFile={file => load("candidate", file, runData)} />
-        </div>
-      </section>
+      <div className="workspace">
+        <section className="imports" aria-labelledby="inputs-heading">
+          <div className="section-line">
+            <h2 id="inputs-heading">Inputs</h2>
+            {anySelection && <button type="button" className="reset" onClick={reset}>Clear inputs</button>}
+          </div>
+          <div className="input-grid">
+            <ImportSlot id="check" label="Check" state={imports.check} onFile={file => load("check", file, checkData)}>
+              <select className="check-select" aria-label="Choose a built-in check" defaultValue="" onChange={chooseBuiltIn}>
+                <option value="" disabled>Choose a built-in check</option>
+                {builtInChecks.map(item => <option key={item.checkId} value={item.checkId}>{item.title}</option>)}
+              </select>
+            </ImportSlot>
+            <ImportSlot id="baseline" label="Baseline run" state={imports.baseline} onFile={file => load("baseline", file, runData)} />
+            <ImportSlot id="candidate" label="Candidate run" state={imports.candidate} onFile={file => load("candidate", file, runData)} />
+          </div>
+        </section>
 
-      <section className="comparison" aria-labelledby="comparison-heading">
-        <div className="comparison-heading">
-          <h2 id="comparison-heading" ref={comparisonHeading} tabIndex={-1}>{check ? check.title : "Build comparison"}</h2>
-          <button className="secondary-action" type="button" onClick={exportReport} disabled={!canExport}>Download Markdown</button>
-        </div>
-        {check && <>
-          <p className="check-meta">
-            <code>{check.checkId}</code><span>Revision {check.checkRevision}</span>
-            {sampleId && <span>Sample captures from the WebGL builds</span>}
-          </p>
-          <ol className="steps" aria-label="Playtest steps">{check.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-        </>}
-        <div className="comparison-summary">
-          <p className={`comparison-status${pairIssue || baseIssue || candidateIssue ? " incompatible" : baseResult && candidateResult ? " complete" : ""}`} role="status">
-            {summary}
-          </p>
-          {sampleId && (
-            <button type="button" className="reset sample-switch" onClick={() => loadSample(sampleId === "checkpoint-exit" ? "health-pickup" : "checkpoint-exit")}>
-              {sampleId === "checkpoint-exit" ? "Try health pickup sample" : "Try checkpoint sample"}
-            </button>
-          )}
-        </div>
-        <div className="result-grid">
-          <RunResult label="Baseline" run={baseline} result={baseResult} issue={baseIssue} />
-          <RunResult label="Candidate" run={candidate} result={candidateResult} issue={candidateIssue} />
-        </div>
-        {(baseResult || candidateResult) && <p className="scope-note">Verdicts reflect the events recorded by the game during each run.</p>}
-      </section>
+        <section className="comparison" aria-labelledby="comparison-heading">
+          <div className="comparison-heading">
+            <h2 id="comparison-heading" ref={comparisonHeading} tabIndex={-1}>{check ? check.title : "Build comparison"}</h2>
+            <button className="secondary-action" type="button" onClick={exportReport} disabled={!canExport}>Download Markdown</button>
+          </div>
+          {check && <>
+            <p className="check-meta">
+              <code>{check.checkId}</code><span>Revision {check.checkRevision}</span>
+              {sampleId && <span>Sample captures from the WebGL builds</span>}
+            </p>
+            <ol className="steps" aria-label="Playtest steps">{check.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+          </>}
+          <div className="comparison-summary">
+            <p className={`comparison-status${pairIssue || baseIssue || candidateIssue ? " incompatible" : baseResult && candidateResult ? " complete" : ""}`} role="status">
+              {summary}
+            </p>
+            {sampleId && (
+              <button type="button" className="reset sample-switch" onClick={() => loadSample(sampleId === "checkpoint-exit" ? "health-pickup" : "checkpoint-exit")}>
+                {sampleId === "checkpoint-exit" ? "Try health pickup sample" : "Try checkpoint sample"}
+              </button>
+            )}
+          </div>
+          <div className="result-grid">
+            <RunResult label="Baseline" run={baseline} result={baseResult} issue={baseIssue} />
+            <RunResult label="Candidate" run={candidate} result={candidateResult} issue={candidateIssue} />
+          </div>
+          {(baseResult || candidateResult) && <p className="scope-note">Verdicts reflect the events recorded by the game during each run.</p>}
+        </section>
+      </div>
     </main>
   );
 }
